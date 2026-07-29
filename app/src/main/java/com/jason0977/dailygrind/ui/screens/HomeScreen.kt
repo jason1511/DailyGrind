@@ -22,11 +22,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jason0977.dailygrind.model.PlayerProgress
+import androidx.compose.material3.OutlinedButton
 
 @Composable
 fun HomeScreen(
     progress: PlayerProgress,
-    onStartReading: () -> Unit
+    onStartReading: () -> Unit,
+    onOpenJournal: () -> Unit
 ) {
     Scaffold { innerPadding ->
         Column(
@@ -103,6 +105,14 @@ fun HomeScreen(
                     }
                 )
             }
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedButton(
+                onClick = onOpenJournal,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Open Reflection Journal")
+            }
         }
     }
 }
@@ -152,7 +162,9 @@ private fun HomeScreenPreview() {
     MaterialTheme {
         HomeScreen(
             progress = PlayerProgress(),
-            onStartReading = {}
+            onStartReading = {},
+            onOpenJournal = {}
+
         )
     }
 }

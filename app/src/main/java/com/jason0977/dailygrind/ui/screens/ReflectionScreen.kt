@@ -30,7 +30,7 @@ import com.jason0977.dailygrind.model.Lesson
 fun ReflectionScreen(
     lesson: Lesson,
     onBack: () -> Unit,
-    onComplete: () -> Unit
+    onComplete: (String) -> Unit
 ) {
     var response by rememberSaveable {
         mutableStateOf("")
@@ -114,7 +114,9 @@ fun ReflectionScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(
-                onClick = onComplete,
+                onClick = {
+                    onComplete(response.trim())
+                },
                 enabled = response.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
             ) {
